@@ -1,0 +1,55 @@
+@font-face {
+  font-family: Unbounded;
+  src: url('../../content/fonts/unbounded-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: Unbounded;
+  src: url('../../content/fonts/unbounded-cyrillic.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: Onest;
+  src: url('../../content/fonts/onest-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: Onest;
+  src: url('../../content/fonts/onest-cyrillic.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+:root {
+  --font-heading: Unbounded, system-ui, sans-serif;
+  --font-body: Onest, system-ui, sans-serif;
+  --color-page: #f8f7f2;
+  --color-surface: #fff;
+  --color-text: #222832;
+  --color-heading: #29386b;
+  --color-text-muted: #596273;
+  --color-accent-strong: #ff6a2a;
+  --color-accent-soft: #98a869;
+  --color-region-a: var(--color-heading);
+  --color-region-b: var(--color-accent-strong);
+  --color-border: #dedfd9;
+  --color-field-disabled: #f0efe9;
+  --radius-panel: 5px;
+  --radius-field: 4px;
+  --layout-gap: clamp(12px, 1.25vw, 20px);
+  --page-gutter: clamp(16px, 4vw, 64px);
+}
