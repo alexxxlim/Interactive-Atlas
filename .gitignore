@@ -1,0 +1,8 @@
+/docs_description/
+/dist/
+/node_modules/
+/.env.local
+/.env.*.local
+/npm-debug.log*
+.DS_Store
+/data_draft/
