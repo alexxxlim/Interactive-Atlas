@@ -1,0 +1,45 @@
+.comparison-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison-table thead { background-color: color-mix(in srgb, var(--color-accent-soft) 12%, var(--color-surface)); }
+.comparison-table th, .comparison-table td { border-top: 1px solid var(--color-border); padding: 10px 20px; }
+.comparison-table thead th { font-weight: 600; }
+.comparison-table th:first-child { width: 43%; }
+.comparison-table th { font-weight: 520; overflow-wrap: anywhere; }
+.comparison-table td, .comparison-table thead th:not(:first-child) { text-align: right; }
+.comparison-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--color-page) 55%, var(--color-surface)); }
+.comparison-region { display: inline-flex; align-items: baseline; gap: 7px; }
+.comparison-unit, .comparison-missing { color: var(--color-text-muted); font-weight: 400; }
+.comparison-table .comparison-unit { display: block; font-size: .82em; }
+
+.trend-chart { padding: 10px 20px 14px; border-top: 1px solid var(--color-border); }
+.trend-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.trend-heading h3 { margin: 0; color: var(--color-heading); font-size: 1.05rem; font-weight: 600; }
+.trend-year { margin-top: 8px; color: var(--color-text-muted); font-weight: 550; font-size: .85rem; }
+.trend-values { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 4px 0 12px; }
+.trend-values dt { color: var(--color-text-muted); font-size: .85rem; }
+.trend-values dd { margin: 2px 0 0 17px; font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.trend-values dd .comparison-unit { font-size: .78rem; }
+.trend-plot { min-width: 0; }
+.trend-plot svg { display: block; overflow: visible; }
+.trend-grid { stroke: var(--color-border); }
+.trend-tick { fill: var(--color-text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.trend-selected-year { stroke: #8e959d; stroke-dasharray: 3 4; }
+.trend-series { --line-color: var(--color-region-a); }
+.trend-series[data-region='1'] { --line-color: var(--color-region-b); }
+.trend-series path { fill: none; stroke: var(--line-color); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.trend-series[data-region='1'] path { stroke-dasharray: 6 3; }
+.trend-series circle { fill: var(--line-color); stroke: var(--color-surface); stroke-width: 1.2; }
+
+@media (max-width: 520px) {
+  .comparison-table th, .comparison-table td { padding: 9px 7px; font-size: .85rem; }
+  .comparison-table th:first-child { width: 40%; }
+  .comparison-table .comparison-region { display: inline-block; }
+  .comparison-table .region-dot { margin-inline-end: 4px; }
+  .trend-chart { padding-inline: 10px; }
+}

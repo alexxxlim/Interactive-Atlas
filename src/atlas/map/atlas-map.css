@@ -5,7 +5,57 @@
   background: var(--color-surface);
 }
 
-.atlas-map-header { padding: 14px 20px; }
+.atlas-map-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 12px 20px;
+}
+
+.map-legend, .map-legend-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  color: var(--color-text-muted);
+  font: 500 .81rem/1.35 var(--font-body);
+}
+
+.map-legend-scale { min-width: 180px; }
+.map-legend-values { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.map-legend-swatches { display: flex; overflow: hidden; height: 7px; margin-top: 4px; border-radius: 2px; }
+.map-legend-swatches span { flex: 1; }
+.map-legend-missing, .map-legend-pair span { display: inline-flex; align-items: center; gap: 7px; }
+.map-legend-missing i { width: 10px; height: 10px; border-radius: 2px; background: var(--color-map-missing); }
+
+.map-viewport {
+  isolation: isolate;
+  width: 100%;
+  height: clamp(280px, 51vh, 590px);
+  border-top: 1px solid var(--color-border);
+  background-color: #e8eee8;
+  font-family: var(--font-body);
+}
+
+[data-mode='comparison'] .map-viewport { height: clamp(235px, 34vh, 410px); }
+.map-viewport:focus-visible { outline-offset: -3px; }
+.map-viewport .leaflet-interactive:hover,
+.map-viewport .leaflet-interactive:focus-visible { stroke: var(--color-heading); stroke-width: 2; }
+
+.atlas-tooltip.leaflet-tooltip {
+  max-width: min(265px, calc(100vw - 42px));
+  padding: 8px 12px;
+  border-color: var(--color-border);
+  border-radius: var(--radius-field);
+  color: var(--color-text);
+  font: 400 .86rem/1.4 var(--font-body);
+  white-space: normal;
+}
+
+.atlas-tooltip strong, .atlas-tooltip span { display: block; }
+.atlas-tooltip span { margin-top: 3px; color: var(--color-text-muted); }
 
 .map-placeholder {
   display: grid;
@@ -31,4 +81,9 @@
   border-inline-start: 3px solid var(--color-accent-strong);
   background: var(--color-surface);
   font-weight: 520;
+}
+
+@media (max-width: 520px) {
+  .atlas-map-header { padding-inline: 14px; }
+  .map-legend-scale { min-width: 150px; }
 }

@@ -46,6 +46,14 @@
   --color-accent-soft: #98a869;
   --color-region-a: var(--color-heading);
   --color-region-b: var(--color-accent-strong);
+  --color-map-1: #edf2fb;
+  --color-map-2: #c3d2ee;
+  --color-map-3: #8ca5d6;
+  --color-map-4: #5676b6;
+  --color-map-5: #29386b;
+  --color-map-outline: #566683;
+  --color-map-muted: #b7c1bc;
+  --color-map-missing: #c6ccca;
   --color-border: #dedfd9;
   --color-field-disabled: #f0efe9;
   --radius-panel: 5px;
