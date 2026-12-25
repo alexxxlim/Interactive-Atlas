@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { version } from '../package.json'
 import { Comparison } from './atlas/comparison/Comparison'
 import { AtlasControls, ModeSelector, type AtlasMode } from './atlas/controls/AtlasControls'
 import { ageSexIndicatorId, useAgeSexShares } from './atlas/data/ageSexShares'
@@ -82,6 +83,7 @@ export default function App() {
             <dt>Источник данных</dt>
             <dd><a href="https://tochno.st/datasets/regions_collection">«Если быть точным»</a> / Росстат</dd>
           </dl>
+          <p className="footer-version">Версия {version}</p>
         </div>
       </footer>
     </>
