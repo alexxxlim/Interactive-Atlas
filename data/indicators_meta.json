@@ -1,0 +1,74 @@
+[
+  {
+    "id": "population",
+    "name": "Численность населения",
+    "unit": "тыс. чел.",
+    "type": "scalar",
+    "higherIsBetter": null,
+    "sourceNote": "Если быть точным / Росстат"
+  },
+  {
+    "id": "mortality_rate",
+    "name": "Общий коэффициент смертности",
+    "unit": "на 1 000 чел.",
+    "type": "scalar",
+    "higherIsBetter": false,
+    "sourceNote": "Если быть точным / Росстат"
+  },
+  {
+    "id": "birth_rate",
+    "name": "Общий коэффициент рождаемости",
+    "unit": "на 1 000 чел.",
+    "type": "scalar",
+    "higherIsBetter": true,
+    "sourceNote": "Если быть точным / Росстат"
+  },
+  {
+    "id": "tfr",
+    "name": "Суммарный коэффициент рождаемости",
+    "unit": "детей на 1 жен.",
+    "type": "scalar",
+    "higherIsBetter": true,
+    "sourceNote": "Если быть точным / Росстат"
+  },
+  {
+    "id": "life_expectancy",
+    "name": "Ожидаемая продолжительность жизни",
+    "unit": "лет",
+    "type": "scalar",
+    "higherIsBetter": true,
+    "sourceNote": "Если быть точным / Росстат"
+  },
+  {
+    "id": "migration_rate",
+    "name": "Миграционный прирост / убыль",
+    "unit": "на 10 000 чел.",
+    "type": "scalar",
+    "higherIsBetter": true,
+    "sourceNote": "Если быть точным / Росстат"
+  },
+  {
+    "id": "poverty_rate",
+    "name": "Доля населения за чертой бедности",
+    "unit": "%",
+    "type": "scalar",
+    "higherIsBetter": false,
+    "sourceNote": "Если быть точным / Росстат"
+  },
+  {
+    "id": "median_income",
+    "name": "Среднедушевые денежные доходы",
+    "unit": "руб./мес.",
+    "type": "scalar",
+    "higherIsBetter": true,
+    "sourceNote": "Если быть точным / Росстат"
+  },
+  {
+    "id": "housing_area",
+    "name": "Обеспеченность жильём",
+    "unit": "кв. м / чел.",
+    "type": "scalar",
+    "higherIsBetter": true,
+    "sourceNote": "Если быть точным / Росстат"
+  }
+]

@@ -1,4 +1,7 @@
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  letter-spacing: var(--letter-spacing);
+}
 
 body {
   margin: 0;
@@ -17,7 +20,6 @@ h1 {
   font-size: clamp(1.6rem, 3.65vw, 3.45rem);
   font-weight: 540;
   line-height: 1.08;
-  letter-spacing: -.04em;
 }
 
 h2 {
@@ -25,7 +27,6 @@ h2 {
   font-size: 1rem;
   font-weight: 560;
   line-height: 1.35;
-  letter-spacing: -.025em;
 }
 
 select, button { font: inherit; }
@@ -265,6 +266,7 @@ a { color: var(--color-heading); text-underline-offset: .2em; }
   .mode-selector span { font-size: .875rem; padding-inline: 4px; }
   .control-panel { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; }
   .control-field select { font-size: .9rem; }
+  .footer-inner { flex-wrap: wrap; row-gap: 8px; }
 }
 
 @media (max-width: 340px) {

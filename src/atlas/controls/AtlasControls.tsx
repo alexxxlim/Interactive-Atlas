@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
+import { ageSexIndicatorId, ageSexIndicatorName } from '../data/ageSexShares'
+import type { Indicator, Region, RegionPair } from '../data/atlasFiles'
 
 export type AtlasMode = 'overview' | 'comparison'
 
@@ -27,27 +29,71 @@ export function ModeSelector({ mode, onChange }: { mode: AtlasMode; onChange: (m
   )
 }
 
-function PendingField({ label, option = '—' }: { label: ReactNode; option?: string }) {
+type SelectFieldProps = {
+  label: ReactNode
+  value: string
+  disabled?: boolean
+  onChange: (value: string) => void
+  children: ReactNode
+}
+
+function SelectField({ label, value, disabled, onChange, children }: SelectFieldProps) {
+  const labelId = useId()
   return (
     <label className="control-field">
-      <span className="field-name">{label}</span>
-      <select disabled><option>{option}</option></select>
+      <span className="field-name" id={labelId}>{label}</span>
+      <select aria-labelledby={labelId} value={value} disabled={disabled} onChange={event => onChange(event.target.value)}>
+        {children}
+      </select>
     </label>
   )
 }
 
-export function AtlasControls({ mode }: { mode: AtlasMode }) {
+type AtlasControlsProps = {
+  mode: AtlasMode
+  indicators: Indicator[]
+  indicatorId: string
+  years: number[]
+  year?: number
+  regions: Region[]
+  pair?: RegionPair
+  onIndicatorChange: (id: string) => void
+  onYearChange: (year: number) => void
+  onRegionChange: (index: 0 | 1, code: string) => void
+}
+
+export function AtlasControls({
+  mode, indicators, indicatorId, years, year, regions, pair,
+  onIndicatorChange, onYearChange, onRegionChange,
+}: AtlasControlsProps) {
   return (
     <aside className="control-panel" aria-labelledby="atlas-controls-heading">
       <h2 className="visually-hidden" id="atlas-controls-heading">Параметры</h2>
-      {mode === 'comparison' && (
-        <>
-          <PendingField label={<><span className="region-dot" aria-hidden="true" />Регион 1</>} />
-          <PendingField label={<><span className="region-dot" data-region="1" aria-hidden="true" />Регион 2</>} />
-        </>
-      )}
-      <PendingField label="Показатель" option={mode === 'comparison' ? 'Все показатели' : undefined} />
-      <PendingField label="Год" />
+      {mode === 'comparison' && ([0, 1] as const).map(index => (
+        <SelectField
+          key={index}
+          label={<><span className="region-dot" data-region={index} aria-hidden="true" />Регион {index + 1}</>}
+          value={pair?.[index].region_code ?? ''}
+          disabled={!pair}
+          onChange={code => onRegionChange(index, code)}
+        >
+          {!pair && <option value="">—</option>}
+          {regions.map(region => (
+            <option key={region.region_code} value={region.region_code} disabled={region.region_code === pair?.[1 - index].region_code}>
+              {region.region_name}
+            </option>
+          ))}
+        </SelectField>
+      ))}
+      <SelectField label="Показатель" value={indicatorId} disabled={!indicators.length} onChange={onIndicatorChange}>
+        {mode === 'comparison' ? <option value="">Все показатели</option> : !indicators.length && <option value="">—</option>}
+        {indicators.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+        {mode === 'comparison' && <option value={ageSexIndicatorId}>{ageSexIndicatorName}</option>}
+      </SelectField>
+      <SelectField label="Год" value={year?.toString() ?? ''} disabled={!years.length} onChange={value => onYearChange(Number(value))}>
+        {!years.length && <option value="">—</option>}
+        {years.map(option => <option key={option} value={option}>{option}</option>)}
+      </SelectField>
     </aside>
   )
 }

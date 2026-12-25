@@ -1,12 +1,45 @@
 import { useState } from 'react'
 import { Comparison } from './atlas/comparison/Comparison'
 import { AtlasControls, ModeSelector, type AtlasMode } from './atlas/controls/AtlasControls'
-import { useAtlasStatus } from './atlas/data/useAtlasStatus'
+import { ageSexIndicatorId, useAgeSexShares } from './atlas/data/ageSexShares'
+import type { Region, RegionPair } from './atlas/data/atlasFiles'
+import { statusLabels, useAtlasData } from './atlas/data/useAtlasData'
 import { AtlasMap } from './atlas/map/AtlasMap'
+
+function findPair(regions: Region[], codes: [string, string]): RegionPair | undefined {
+  const first = regions.find(region => region.region_code === codes[0]) ?? regions[0]
+  const second = regions.find(region => region.region_code === codes[1] && region !== first)
+    ?? regions.find(region => region !== first)
+  return first && second ? [first, second] : undefined
+}
 
 export default function App() {
   const [mode, setMode] = useState<AtlasMode>('overview')
-  const status = useAtlasStatus()
+  const [overviewId, setOverviewId] = useState('population')
+  const [comparisonId, setComparisonId] = useState('')
+  const [selectedYear, setSelectedYear] = useState<number>()
+  const [regionCodes, setRegionCodes] = useState<[string, string]>(['45000000', '01000000'])
+  const state = useAtlasData()
+  const data = state.status === 'loaded' ? state.data : undefined
+  const statusMessage = state.status === 'loaded' ? undefined : statusLabels[state.status]
+  const indicators = data?.indicators ?? []
+  const regions = data?.regionOptions ?? []
+  const showAgeSex = mode === 'comparison' && comparisonId === ageSexIndicatorId
+  const ageSex = useAgeSexShares(showAgeSex, data?.regionOptions)
+  const indicator = mode === 'overview'
+    ? indicators.find(item => item.id === overviewId) ?? indicators[0]
+    : indicators.find(item => item.id === comparisonId)
+  const scalarYears = indicator ? data?.indicatorYears.get(indicator.id) : data?.years
+  const ageSexYears = ageSex.status === 'loaded' ? ageSex.data.years : undefined
+  const years = (showAgeSex ? ageSexYears : scalarYears) ?? []
+  const year = selectedYear !== undefined && years.includes(selectedYear) ? selectedYear : years[0]
+  const indicatorId = showAgeSex ? ageSexIndicatorId : indicator?.id ?? ''
+  const pair = findPair(regions, regionCodes)
+
+  function chooseRegion(index: 0 | 1, code: string) {
+    if (!pair || code === pair[1 - index].region_code) return
+    setRegionCodes(index === 0 ? [code, pair[1].region_code] : [pair[0].region_code, code])
+  }
 
   return (
     <>
@@ -23,10 +56,17 @@ export default function App() {
         <ModeSelector mode={mode} onChange={setMode} />
       </header>
       <main className="atlas-workspace shell" id="workspace" tabIndex={-1} data-mode={mode}>
-        <AtlasControls mode={mode} />
+        <AtlasControls
+          mode={mode} indicators={indicators} indicatorId={indicatorId} years={years} year={year} regions={regions} pair={pair}
+          onIndicatorChange={mode === 'overview' ? setOverviewId : setComparisonId}
+          onYearChange={setSelectedYear} onRegionChange={chooseRegion}
+        />
         <div className="workspace-main">
-          <AtlasMap status={status} />
-          {mode === 'comparison' && <Comparison status={status} />}
+          <AtlasMap data={data} indicator={indicator} mode={mode} year={year ?? data?.years[0]} pair={pair} statusMessage={statusMessage} />
+          {mode === 'comparison' && (
+            <Comparison data={data} indicator={indicator} year={year} pair={pair} statusMessage={statusMessage}
+              ageSex={showAgeSex ? ageSex : undefined} />
+          )}
         </div>
       </main>
       <div className="atlas-band" aria-hidden="true" />
@@ -40,7 +80,7 @@ export default function App() {
           </span>
           <dl className="footer-source">
             <dt>Источник данных</dt>
-            <dd><a href="https://tochno.st/datasets/regions_collection">«Если быть точным»</a></dd>
+            <dd><a href="https://tochno.st/datasets/regions_collection">«Если быть точным»</a> / Росстат</dd>
           </dl>
         </div>
       </footer>
