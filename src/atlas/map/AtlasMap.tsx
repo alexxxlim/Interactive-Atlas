@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
+import type { Dispatch, KeyboardEvent, SetStateAction } from 'react'
 import type { Position } from 'geojson'
 import { geoJSON, latLng, latLngBounds, map, tileLayer, tooltip } from 'leaflet'
 import type { LatLng, LatLngBounds, Map as LeafletMap, LeafletMouseEvent, PathOptions, Polygon as LeafletPolygon, Tooltip } from 'leaflet'
-import type { AtlasMode } from '../controls/AtlasControls'
+import type { MapMode } from '../controls/AtlasControls'
 import type { AtlasData, Indicator, Region, RegionGeometry, RegionPair, Regions, RegionValues } from '../data/atlasFiles'
 import { formatValue } from '../data/formatValue'
 import { getRegionAnchor } from './regionAnchor'
@@ -11,8 +11,13 @@ import 'leaflet/dist/leaflet.css'
 import './atlas-map.css'
 
 type Domain = { min: number; max: number }
-type MapProps = {
-  mode: AtlasMode
+type MapSelection = {
+  selectedCode?: string
+  setSelectedCode: Dispatch<SetStateAction<string | undefined>>
+}
+
+type MapProps = MapSelection & {
+  mode: MapMode
   data?: AtlasData
   indicator?: Indicator
   pair?: RegionPair
@@ -78,9 +83,9 @@ function MapLegend({ domain, unit }: { domain?: Domain; unit: string }) {
   )
 }
 
-function MapViewport({ regions, mode, year, indicator, values, domain, pair }: {
+function MapViewport({ regions, mode, year, indicator, values, domain, pair, selectedCode, setSelectedCode }: MapSelection & {
   regions: Regions
-  mode: AtlasMode
+  mode: MapMode
   year: number
   indicator?: Indicator
   values?: RegionValues
@@ -89,7 +94,6 @@ function MapViewport({ regions, mode, year, indicator, values, domain, pair }: {
 }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<RegionMap>(null)
-  const [selectedCode, setSelectedCode] = useState<string>()
   const [hoveredCode, setHoveredCode] = useState<string>()
   const [focusedCode, setFocusedCode] = useState<string>()
   const overviewCode = mode === 'overview' ? selectedCode : undefined
@@ -174,7 +178,7 @@ function MapViewport({ regions, mode, year, indicator, values, domain, pair }: {
 
     leafletMap.on('click', handleMapClick)
     return () => { leafletMap.off('click', handleMapClick) }
-  }, [regions, mode])
+  }, [regions, mode, setSelectedCode])
 
   useEffect(() => {
     const container = containerRef.current
@@ -263,7 +267,7 @@ function MapViewport({ regions, mode, year, indicator, values, domain, pair }: {
   )
 }
 
-export function AtlasMap({ mode, data, indicator, pair, year, statusMessage }: MapProps) {
+export function AtlasMap({ mode, data, indicator, pair, year, statusMessage, selectedCode, setSelectedCode }: MapProps) {
   const values = indicator && year !== undefined ? data?.values.get(indicator.id)?.get(year) : undefined
   const domain = mode === 'overview' ? valueRange(values) : undefined
 
@@ -281,7 +285,8 @@ export function AtlasMap({ mode, data, indicator, pair, year, statusMessage }: M
         )}
       </div>
       {data && year !== undefined ? (
-        <MapViewport regions={data.regions} mode={mode} year={year} indicator={indicator} values={values} domain={domain} pair={pair} />
+        <MapViewport regions={data.regions} mode={mode} year={year} indicator={indicator} values={values} domain={domain} pair={pair}
+          selectedCode={selectedCode} setSelectedCode={setSelectedCode} />
       ) : <div className="map-placeholder"><p className="map-message" role="status">{statusMessage ?? 'Данные готовятся'}</p></div>}
     </section>
   )

@@ -1,10 +1,30 @@
-.age-sex-pyramids {
+.age-sex-panel {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.age-sex-panel h2 {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.age-sex-status {
+  margin: 12px 20px 15px;
+  padding: 6px 10px;
+  border-inline-start: 2px solid var(--color-accent-strong);
+  color: var(--color-text-muted);
+}
+
+.age-sex-content {
   --age-sex-value-width: 2.85rem;
   --age-sex-cell-gap: 5px;
   --color-age-sex-male: var(--color-heading);
   --color-age-sex-female: #865577;
   padding: 12px 20px 16px;
-  border-top: 1px solid var(--color-border);
+  max-width: 920px;
+  margin-inline: auto;
 }
 
 .age-sex-context {
@@ -17,12 +37,6 @@
   font-size: .88rem;
 }
 
-.age-sex-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--layout-gap);
-}
-
 .age-sex-figure {
   min-width: 0;
   margin: 0;
@@ -32,11 +46,7 @@
 }
 
 .age-sex-region {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 2.75rem;
+  padding-block: 8px;
   margin-bottom: 6px;
   text-align: center;
 }
@@ -111,12 +121,8 @@
 .age-sex-empty { margin: 10px 0; text-align: center; }
 .age-sex-source { margin: 10px 0 0; }
 
-@media (max-width: 780px) {
-  .age-sex-grid { grid-template-columns: minmax(0, 1fr); }
-}
-
 @media (max-width: 520px) {
-  .age-sex-pyramids { padding-inline: 10px; }
+  .age-sex-content { padding-inline: 10px; }
   .age-sex-figure { padding-inline: 6px; }
   .age-sex-age { width: 4rem; }
 }

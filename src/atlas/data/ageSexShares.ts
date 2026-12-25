@@ -1,13 +1,10 @@
 import { useEffect, useState } from 'react'
 import { atlasFiles, isRecord, isText, loadJson, type Region } from './atlasFiles'
 
-export const ageSexIndicatorId = 'age_sex'
-export const ageSexIndicatorName = 'Половозрастная структура'
-
 type Shares = (number | null)[]
 type AgeSexShares = { male: Shares; female: Shares }
 
-type AgeSexData = {
+export type AgeSexData = {
   ageGroups: string[]
   source: { name: string; indicator: string }
   observations: Map<number, Map<string, AgeSexShares>>

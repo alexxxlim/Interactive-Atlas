@@ -1,12 +1,13 @@
 import { useId, type ReactNode } from 'react'
-import { ageSexIndicatorId, ageSexIndicatorName } from '../data/ageSexShares'
 import type { Indicator, Region, RegionPair } from '../data/atlasFiles'
 
-export type AtlasMode = 'overview' | 'comparison'
+export type MapMode = 'overview' | 'comparison'
+export type AtlasMode = MapMode | 'age-sex'
 
 const modes: readonly [AtlasMode, string][] = [
   ['overview', 'Карта показателя'],
   ['comparison', 'Сравнение двух регионов'],
+  ['age-sex', 'Половозрастная структура'],
 ]
 
 export function ModeSelector({ mode, onChange }: { mode: AtlasMode; onChange: (mode: AtlasMode) => void }) {
@@ -49,16 +50,28 @@ function SelectField({ label, value, disabled, onChange, children }: SelectField
   )
 }
 
-type AtlasControlsProps = {
-  mode: AtlasMode
-  indicators: Indicator[]
-  indicatorId: string
+type YearFieldProps = {
   years: number[]
   year?: number
+  onYearChange: (year: number) => void
+}
+
+function YearField({ years, year, onYearChange }: YearFieldProps) {
+  return (
+    <SelectField label="Год" value={year?.toString() ?? ''} disabled={!years.length} onChange={value => onYearChange(Number(value))}>
+      {!years.length && <option value="">—</option>}
+      {years.map(option => <option key={option} value={option}>{option}</option>)}
+    </SelectField>
+  )
+}
+
+type AtlasControlsProps = YearFieldProps & {
+  mode: MapMode
+  indicators: Indicator[]
+  indicatorId: string
   regions: Region[]
   pair?: RegionPair
   onIndicatorChange: (id: string) => void
-  onYearChange: (year: number) => void
   onRegionChange: (index: 0 | 1, code: string) => void
 }
 
@@ -88,12 +101,27 @@ export function AtlasControls({
       <SelectField label="Показатель" value={indicatorId} disabled={!indicators.length} onChange={onIndicatorChange}>
         {mode === 'comparison' ? <option value="">Все показатели</option> : !indicators.length && <option value="">—</option>}
         {indicators.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-        {mode === 'comparison' && <option value={ageSexIndicatorId}>{ageSexIndicatorName}</option>}
       </SelectField>
-      <SelectField label="Год" value={year?.toString() ?? ''} disabled={!years.length} onChange={value => onYearChange(Number(value))}>
-        {!years.length && <option value="">—</option>}
-        {years.map(option => <option key={option} value={option}>{option}</option>)}
+      <YearField years={years} year={year} onYearChange={onYearChange} />
+    </aside>
+  )
+}
+
+type AgeSexControlsProps = YearFieldProps & {
+  regions: Region[]
+  region?: Region
+  onRegionChange: (code: string) => void
+}
+
+export function AgeSexControls({ regions, region, years, year, onRegionChange, onYearChange }: AgeSexControlsProps) {
+  return (
+    <aside className="control-panel" aria-labelledby="atlas-controls-heading">
+      <h2 className="visually-hidden" id="atlas-controls-heading">Параметры</h2>
+      <SelectField label="Регион" value={region?.region_code ?? ''} disabled={!region} onChange={onRegionChange}>
+        {!region && <option value="">—</option>}
+        {regions.map(option => <option key={option.region_code} value={option.region_code}>{option.region_name}</option>)}
       </SelectField>
+      <YearField years={years} year={year} onYearChange={onYearChange} />
     </aside>
   )
 }
