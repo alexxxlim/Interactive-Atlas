@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Comparison } from './atlas/comparison/Comparison'
 import { AtlasControls, ModeSelector, type AtlasMode } from './atlas/controls/AtlasControls'
+import { ageSexIndicatorId, useAgeSexShares } from './atlas/data/ageSexShares'
 import type { Region, RegionPair } from './atlas/data/atlasFiles'
 import { statusLabels, useAtlasData } from './atlas/data/useAtlasData'
 import { AtlasMap } from './atlas/map/AtlasMap'
@@ -23,11 +24,16 @@ export default function App() {
   const statusMessage = state.status === 'loaded' ? undefined : statusLabels[state.status]
   const indicators = data?.indicators ?? []
   const regions = data?.regionOptions ?? []
+  const showAgeSex = mode === 'comparison' && comparisonId === ageSexIndicatorId
+  const ageSex = useAgeSexShares(showAgeSex, data?.regionOptions)
   const indicator = mode === 'overview'
     ? indicators.find(item => item.id === overviewId) ?? indicators[0]
     : indicators.find(item => item.id === comparisonId)
-  const years = (indicator ? data?.indicatorYears.get(indicator.id) : data?.years) ?? []
+  const scalarYears = indicator ? data?.indicatorYears.get(indicator.id) : data?.years
+  const ageSexYears = ageSex.status === 'loaded' ? ageSex.data.years : undefined
+  const years = (showAgeSex ? ageSexYears : scalarYears) ?? []
   const year = selectedYear !== undefined && years.includes(selectedYear) ? selectedYear : years[0]
+  const indicatorId = showAgeSex ? ageSexIndicatorId : indicator?.id ?? ''
   const pair = findPair(regions, regionCodes)
 
   function chooseRegion(index: 0 | 1, code: string) {
@@ -51,13 +57,16 @@ export default function App() {
       </header>
       <main className="atlas-workspace shell" id="workspace" tabIndex={-1} data-mode={mode}>
         <AtlasControls
-          mode={mode} indicators={indicators} indicator={indicator} years={years} year={year} regions={regions} pair={pair}
+          mode={mode} indicators={indicators} indicatorId={indicatorId} years={years} year={year} regions={regions} pair={pair}
           onIndicatorChange={mode === 'overview' ? setOverviewId : setComparisonId}
           onYearChange={setSelectedYear} onRegionChange={chooseRegion}
         />
         <div className="workspace-main">
-          <AtlasMap data={data} indicator={indicator} mode={mode} year={year} pair={pair} statusMessage={statusMessage} />
-          {mode === 'comparison' && <Comparison data={data} indicator={indicator} year={year} pair={pair} statusMessage={statusMessage} />}
+          <AtlasMap data={data} indicator={indicator} mode={mode} year={year ?? data?.years[0]} pair={pair} statusMessage={statusMessage} />
+          {mode === 'comparison' && (
+            <Comparison data={data} indicator={indicator} year={year} pair={pair} statusMessage={statusMessage}
+              ageSex={showAgeSex ? ageSex : undefined} />
+          )}
         </div>
       </main>
       <div className="atlas-band" aria-hidden="true" />
@@ -73,7 +82,6 @@ export default function App() {
             <dt>Источник данных</dt>
             <dd><a href="https://tochno.st/datasets/regions_collection">«Если быть точным»</a> / Росстат</dd>
           </dl>
-          <p className="footer-boundaries">Источник границ уточняется</p>
         </div>
       </footer>
     </>

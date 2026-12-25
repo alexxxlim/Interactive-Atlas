@@ -4,6 +4,7 @@ export const atlasFiles = {
   regions: 'russia_regions.geojson',
   indicators: 'indicators_meta.json',
   observations: 'indicators_data.json',
+  ageSexShares: 'age_sex_shares.json',
 } as const
 
 export type Region = {
@@ -44,11 +45,11 @@ export type AtlasData = {
 
 const regionNames = new Intl.Collator('ru')
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function isText(value: unknown): value is string {
+export function isText(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0 && value === value.trim()
 }
 
@@ -90,7 +91,7 @@ function isObservation(value: unknown): value is Observation {
     (value.value === null || (typeof value.value === 'number' && Number.isFinite(value.value)))
 }
 
-async function loadJson(file: string, signal: AbortSignal): Promise<unknown> {
+export async function loadJson(file: string, signal: AbortSignal): Promise<unknown> {
   const response = await fetch(`${import.meta.env.BASE_URL}data/${file}`, { signal })
   if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`)
   return response.json()

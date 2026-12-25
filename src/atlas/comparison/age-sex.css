@@ -1,0 +1,122 @@
+.age-sex-pyramids {
+  --age-sex-value-width: 2.85rem;
+  --age-sex-cell-gap: 5px;
+  --color-age-sex-male: var(--color-heading);
+  --color-age-sex-female: #865577;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.age-sex-context {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+  color: var(--color-text-muted);
+  font-size: .88rem;
+}
+
+.age-sex-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+
+.age-sex-figure {
+  min-width: 0;
+  margin: 0;
+  padding: 8px 12px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+}
+
+.age-sex-region {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 2.75rem;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.age-sex-region h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.age-sex-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.age-sex-table th, .age-sex-table td { padding: 0; }
+.age-sex-table th { font-weight: 570; }
+.age-sex-age { width: 5rem; }
+.age-sex-table thead th[data-sex='male'] { color: var(--color-age-sex-male); }
+.age-sex-table thead th[data-sex='female'] { color: var(--color-age-sex-female); }
+
+.age-sex-axis {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 4px 3px;
+  color: var(--color-text-muted);
+  font-size: .72rem;
+}
+
+.age-sex-axis[data-sex='male'] { margin-inline-start: calc(var(--age-sex-value-width) + var(--age-sex-cell-gap)); }
+.age-sex-axis[data-sex='female'] { margin-inline-end: calc(var(--age-sex-value-width) + var(--age-sex-cell-gap)); }
+.age-sex-table tbody tr { border-top: 1px solid var(--color-border); }
+.age-sex-table tbody th { white-space: nowrap; }
+.age-sex-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--color-page) 55%, var(--color-surface)); }
+
+.age-sex-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--age-sex-cell-gap);
+  min-height: 1.4rem;
+}
+
+.age-sex-table td[data-sex='female'] .age-sex-cell { flex-direction: row-reverse; }
+.age-sex-value { flex: 0 0 var(--age-sex-value-width); }
+.age-sex-value[data-missing='true'] { color: var(--color-text-muted); font-size: .68rem; line-height: 1; }
+
+.age-sex-track {
+  display: flex;
+  flex: 1;
+  height: .64rem;
+}
+
+.age-sex-table td[data-sex='male'] .age-sex-track { justify-content: flex-end; }
+.age-sex-table td[data-sex='male'] .age-sex-bar {
+  background: var(--color-age-sex-male);
+  border-start-start-radius: 2px;
+  border-end-start-radius: 2px;
+}
+
+.age-sex-table td[data-sex='female'] .age-sex-bar {
+  background: var(--color-age-sex-female);
+  border-start-end-radius: 2px;
+  border-end-end-radius: 2px;
+}
+
+.age-sex-empty, .age-sex-source { color: var(--color-text-muted); font-size: .8125rem; }
+.age-sex-empty { margin: 10px 0; text-align: center; }
+.age-sex-source { margin: 10px 0 0; }
+
+@media (max-width: 780px) {
+  .age-sex-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .age-sex-pyramids { padding-inline: 10px; }
+  .age-sex-figure { padding-inline: 6px; }
+  .age-sex-age { width: 4rem; }
+}

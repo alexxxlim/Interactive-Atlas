@@ -30,9 +30,9 @@
 .trend-grid { stroke: var(--color-border); }
 .trend-tick { fill: var(--color-text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .trend-selected-year { stroke: #8e959d; stroke-dasharray: 3 4; }
-.trend-series { --line-color: var(--color-region-a); }
-.trend-series[data-region='1'] { --line-color: var(--color-region-b); }
-.trend-series path { fill: none; stroke: var(--line-color); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.trend-series { --line-color: var(--color-region-a); --line-stroke: var(--color-region-a-stroke); }
+.trend-series[data-region='1'] { --line-color: var(--color-region-b); --line-stroke: var(--color-region-b-stroke); }
+.trend-series path { fill: none; stroke: var(--line-stroke); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .trend-series[data-region='1'] path { stroke-dasharray: 6 3; }
 .trend-series circle { fill: var(--line-color); stroke: var(--color-surface); stroke-width: 1.2; }
 

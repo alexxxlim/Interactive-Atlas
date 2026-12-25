@@ -25,8 +25,13 @@
 
 .map-legend-scale { min-width: 180px; }
 .map-legend-values { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
-.map-legend-swatches { display: flex; overflow: hidden; height: 7px; margin-top: 4px; border-radius: 2px; }
-.map-legend-swatches span { flex: 1; }
+.map-legend-ramp {
+  height: 7px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg in srgb, var(--color-map-light), var(--color-map-base), var(--color-map-dark));
+}
+.map-legend-ramp[data-single-value='true'] { background: var(--color-map-base); }
 .map-legend-missing, .map-legend-pair span { display: inline-flex; align-items: center; gap: 7px; }
 .map-legend-missing i { width: 10px; height: 10px; border-radius: 2px; background: var(--color-map-missing); }
 
@@ -43,6 +48,7 @@
 .map-viewport:focus-visible { outline-offset: -3px; }
 .map-viewport .leaflet-interactive:hover,
 .map-viewport .leaflet-interactive:focus-visible { stroke: var(--color-heading); stroke-width: 2; }
+.map-viewport .leaflet-interactive[aria-pressed='true'] { stroke: var(--color-heading); stroke-width: 3; }
 
 .atlas-tooltip.leaflet-tooltip {
   max-width: min(265px, calc(100vw - 42px));

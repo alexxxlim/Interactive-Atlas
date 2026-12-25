@@ -1,5 +1,7 @@
+import { ageSexIndicatorName, type AgeSexState } from '../data/ageSexShares'
 import type { AtlasData, Indicator, RegionPair } from '../data/atlasFiles'
 import { formatValue } from '../data/formatValue'
+import { AgeSexPyramids } from './AgeSexPyramids'
 import { TrendChart } from './TrendChart'
 import './comparison.css'
 
@@ -9,15 +11,16 @@ type ComparisonProps = {
   pair?: RegionPair
   year?: number
   statusMessage?: string
+  ageSex?: AgeSexState
 }
 
-export function Comparison({ data, indicator, pair, year, statusMessage }: ComparisonProps) {
+export function Comparison({ data, indicator, pair, year, statusMessage, ageSex }: ComparisonProps) {
   return (
     <section className="comparison" aria-labelledby="comparison-heading">
       <div className="comparison-header">
-        <h2 id="comparison-heading">Сравнение показателей</h2>
+        <h2 id="comparison-heading">{ageSex ? ageSexIndicatorName : 'Сравнение показателей'}</h2>
       </div>
-      {data && pair && year !== undefined ? (
+      {ageSex ? <AgeSexPyramids state={ageSex} pair={pair} year={year} /> : data && pair && year !== undefined ? (
         indicator ? <TrendChart indicator={indicator} years={data.indicatorYears.get(indicator.id) ?? []}
           values={data.values.get(indicator.id)} pair={pair} year={year} />
           : <ComparisonTable data={data} pair={pair} year={year} />

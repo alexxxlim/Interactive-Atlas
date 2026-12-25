@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react'
+import { ageSexIndicatorId, ageSexIndicatorName } from '../data/ageSexShares'
 import type { Indicator, Region, RegionPair } from '../data/atlasFiles'
 
 export type AtlasMode = 'overview' | 'comparison'
@@ -51,7 +52,7 @@ function SelectField({ label, value, disabled, onChange, children }: SelectField
 type AtlasControlsProps = {
   mode: AtlasMode
   indicators: Indicator[]
-  indicator?: Indicator
+  indicatorId: string
   years: number[]
   year?: number
   regions: Region[]
@@ -62,7 +63,7 @@ type AtlasControlsProps = {
 }
 
 export function AtlasControls({
-  mode, indicators, indicator, years, year, regions, pair,
+  mode, indicators, indicatorId, years, year, regions, pair,
   onIndicatorChange, onYearChange, onRegionChange,
 }: AtlasControlsProps) {
   return (
@@ -84,9 +85,10 @@ export function AtlasControls({
           ))}
         </SelectField>
       ))}
-      <SelectField label="Показатель" value={indicator?.id ?? ''} disabled={!indicators.length} onChange={onIndicatorChange}>
+      <SelectField label="Показатель" value={indicatorId} disabled={!indicators.length} onChange={onIndicatorChange}>
         {mode === 'comparison' ? <option value="">Все показатели</option> : !indicators.length && <option value="">—</option>}
         {indicators.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+        {mode === 'comparison' && <option value={ageSexIndicatorId}>{ageSexIndicatorName}</option>}
       </SelectField>
       <SelectField label="Год" value={year?.toString() ?? ''} disabled={!years.length} onChange={value => onYearChange(Number(value))}>
         {!years.length && <option value="">—</option>}

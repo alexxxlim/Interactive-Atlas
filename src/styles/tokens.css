@@ -37,6 +37,7 @@
 :root {
   --font-heading: Unbounded, system-ui, sans-serif;
   --font-body: Onest, system-ui, sans-serif;
+  --letter-spacing: -.03em;
   --color-page: #f8f7f2;
   --color-surface: #fff;
   --color-text: #222832;
@@ -44,13 +45,13 @@
   --color-text-muted: #596273;
   --color-accent-strong: #ff6a2a;
   --color-accent-soft: #98a869;
-  --color-region-a: var(--color-heading);
+  --color-region-a: var(--color-accent-soft);
   --color-region-b: var(--color-accent-strong);
-  --color-map-1: #edf2fb;
-  --color-map-2: #c3d2ee;
-  --color-map-3: #8ca5d6;
-  --color-map-4: #5676b6;
-  --color-map-5: #29386b;
+  --color-region-a-stroke: color-mix(in srgb, var(--color-region-a) 74%, var(--color-text));
+  --color-region-b-stroke: color-mix(in srgb, var(--color-region-b) 74%, var(--color-text));
+  --color-map-base: var(--color-accent-soft);
+  --color-map-light: color-mix(in srgb, var(--color-map-base) 30%, var(--color-surface));
+  --color-map-dark: color-mix(in srgb, var(--color-map-base) 50%, black);
   --color-map-outline: #566683;
   --color-map-muted: #b7c1bc;
   --color-map-missing: #c6ccca;
